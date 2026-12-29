@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the CPU image, reusing cached layers
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/cpu.Dockerfile
+          tags: rcd-cpu
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - run: make test-cpp
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: make test-python

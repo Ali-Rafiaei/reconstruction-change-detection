@@ -1,0 +1,6 @@
+{
+  "name": "rcd-cpu",
+  "build": { "dockerfile": "../docker/cpu.Dockerfile", "context": ".." },
+  "remoteUser": "ubuntu",
+  "customizations": { "vscode": { "extensions": ["ms-vscode.cpptools", "ms-vscode.cmake-tools"] } }
+}
