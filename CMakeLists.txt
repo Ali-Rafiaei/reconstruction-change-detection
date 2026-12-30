@@ -15,6 +15,10 @@ add_executable(detect_board src/cpp/detect_board.cpp)
 target_compile_options(detect_board PRIVATE -Wall -Wextra)
 target_link_libraries(detect_board PRIVATE ${OpenCV_LIBS})
 
+add_executable(calibrate src/cpp/calibrate.cpp)
+target_compile_options(calibrate PRIVATE -Wall -Wextra)
+target_link_libraries(calibrate PRIVATE ${OpenCV_LIBS})
+
 include(CTest)
 if(BUILD_TESTING)
   add_subdirectory(tests/cpp)

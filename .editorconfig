@@ -1,0 +1,6 @@
+# Indentation while typing, read automatically by Neovim and most editors.
+root = true
+
+[*.{cpp,h,hpp,py}]
+indent_style = space
+indent_size = 4

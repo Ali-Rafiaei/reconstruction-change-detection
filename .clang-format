@@ -1,0 +1,4 @@
+# C++ style, read automatically by clang-format.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
