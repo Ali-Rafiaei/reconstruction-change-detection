@@ -1,0 +1,33 @@
+{
+  "dense_points": 6352753,
+  "aligned_with": {
+    "ETH": {
+      "accuracy": {
+        "median_cm": 3.21,
+        "within_2cm_percent": 28.0,
+        "within_5cm_percent": 77.9,
+        "within_10cm_percent": 99.7
+      },
+      "completeness": {
+        "median_cm": 106.27,
+        "within_2cm_percent": 10.0,
+        "within_5cm_percent": 19.6,
+        "within_10cm_percent": 25.6
+      }
+    },
+    "OpenVINS": {
+      "accuracy": {
+        "median_cm": 3.24,
+        "within_2cm_percent": 28.2,
+        "within_5cm_percent": 75.7,
+        "within_10cm_percent": 99.7
+      },
+      "completeness": {
+        "median_cm": 106.11,
+        "within_2cm_percent": 10.0,
+        "within_5cm_percent": 19.6,
+        "within_10cm_percent": 25.8
+      }
+    }
+  }
+}
