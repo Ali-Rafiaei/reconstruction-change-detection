@@ -65,3 +65,36 @@ ETH's orientations are known to be inaccurate for this sequence, which is why bo
 - Streaks of wrong points remain around windows and object edges.
 
 **Reproduce:** unpack the sequence to `data/euroc/V1_01_easy/mav0`, then run `scripts/run_sequence.sh V1_01`.
+
+## Classic against learned matching (2026-12-31)
+
+The same photos go through the same COLMAP geometry check, mapper and fixed intrinsics. Only the features and the matching change: COLMAP's SIFT, or SuperPoint with LightGlue.
+
+| Flight | Method | Photos placed | ATE RMSE | 3D points | Reprojection error |
+|---|---|---|---|---|---|
+| V1_01 easy | SIFT | 292 of 292 | 0.76 cm | 51,796 | 0.54 px |
+| | SuperPoint + LightGlue | 292 of 292 | 0.75 cm | 13,240 | 1.24 px |
+| V1_02 medium | SIFT | 171 of 171 | 0.99 cm | 22,429 | 0.50 px |
+| | SuperPoint + LightGlue | 171 of 171 | 1.10 cm | 8,897 | 1.32 px |
+| V1_03 difficult | SIFT | **207 of 215** | 1.60 cm | 13,508 | 0.73 px |
+| | SuperPoint + LightGlue | **215 of 215** | 1.66 cm | 9,761 | 1.41 px |
+
+V1_01 uses the OpenVINS ground truth (against ETH's: 3.43 and 3.35 cm). For the other two flights the OpenVINS file gives the same errors as ETH's, so there is one number.
+
+**What it shows**
+
+- **Robustness:** learned matching placed all the photos of the difficult flight. SIFT lost 8.
+- **Accuracy:** about the same. Repeating the mapper with three random seeds gave 1.56 to 2.08 cm for SIFT and 1.63 to 1.65 cm for learned matching on V1_03. On V1_02, SIFT was slightly but consistently better (0.99 to 1.00 cm against 1.05 to 1.09 cm).
+- **Reprojection error does not rank the methods.** It is about twice as high for learned matching, yet the path is as accurate. SuperPoint finds points to the nearest whole pixel, while SIFT locates them more finely.
+
+**Where SIFT fails:** the 8 lost photos are mostly dark or show blank walls beside a bright window. Blur alone does not explain it, because several of them are of about average sharpness for the flight.
+
+**Limitations:** one room, three flights. The SuperPoint weights are licensed for non-commercial research only.
+
+**Reproduce**, after unpacking the sequence:
+
+```
+uv run --script scripts/select_keyframes.py data/euroc/V1_03_difficult/mav0 data/reconstruction/V1_03_lightglue
+scripts/run_sparse.sh data/reconstruction/V1_03_lightglue lightglue   # or: sift
+uv run --script scripts/evaluate_trajectory.py data/euroc/V1_03_difficult/mav0 data/reconstruction/V1_03_lightglue/sparse/0
+```
