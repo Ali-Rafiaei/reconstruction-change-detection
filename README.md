@@ -4,7 +4,7 @@ When two 3D surveys of the same place disagree, did something really move, or is
 
 This project will build a metric 3D reconstruction pipeline, measure its error against ground truth, and use that error to separate real changes from noise.
 
-**Status:** project skeleton. No results yet.
+**Status:** the first reconstruction is measured. On EuRoC V1_01, half of the dense cloud lies within 1.6 cm of the laser scan. See [docs/results.md](docs/results.md).
 
 ## Roadmap
 

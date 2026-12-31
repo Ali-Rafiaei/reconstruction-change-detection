@@ -24,3 +24,44 @@ A Logitech C920 at 1280x720 with focus locked, calibrated from 34 photos of a 7x
 ```
 docker run --rm --user $(id -u):$(id -g) -v "$PWD":/workspace rcd-cpu build/calibrate data/calibration/webcam results/webcam_calibration.yaml data/calibration/undistorted.png
 ```
+
+## EuRoC V1_01: COLMAP against ground truth (2026-12-31)
+
+292 photos (every 10th frame of cam0), with the dataset's intrinsics kept fixed.
+
+| Reconstruction | |
+|---|---|
+| Photos placed | 292 of 292 |
+| Mean reprojection error | 0.535 px |
+| Sparse / dense points | 51,796 / 2,123,363 |
+| Time, sparse / dense | 2.5 min / 41 min on an RTX 3090 |
+| Peak GPU memory during dense | about 0.6 GB above the desktop's own use |
+
+**Camera path** (RMSE after Sim(3) alignment)
+
+| | ETH ground truth | OpenVINS ground truth |
+|---|---|---|
+| ATE, position | 3.43 cm | 0.76 cm |
+| ATE, direction | 5.50° | 0.45° |
+| RPE per 1 m, position | 8.36 cm | 1.06 cm |
+| RPE per 1 m, direction | 1.28° | 0.37° |
+
+ETH's orientations are known to be inaccurate for this sequence, which is why both are reported. See [decisions.md](decisions.md).
+
+**Dense cloud against the laser scan.** The cloud is placed using the camera path only and is never fitted to the scan. Both clouds are thinned to one point per 2 cm cube.
+
+| | ETH alignment | OpenVINS alignment |
+|---|---|---|
+| Accuracy: median distance to the scan | 1.61 cm | 1.35 cm |
+| Accuracy: within 5 cm | 89.9% | 91.3% |
+| Completeness: scan within 5 cm of the cloud | 37.0% | 37.5% |
+
+**Why completeness is low:** 47% of the thinned scan is ceiling and upper wall (above 2.5 m), which the camera barely saw. Among scan points inside the view of at least 5 photos, 76% were rebuilt. That was a one-off check which ignores objects blocking the view, and it is not part of the script. Most of what is missing below 2.5 m is plain or overexposed wall.
+
+**Limitations**
+
+- One easy flight only. The faster flights will be harder.
+- Distances below about 2 cm are close to the spacing of the thinned clouds, so they say little about finer detail.
+- Streaks of wrong points remain around windows and object edges.
+
+**Reproduce:** unpack the sequence to `data/euroc/V1_01_easy/mav0`, then run `scripts/run_sequence.sh V1_01`.
